@@ -1,0 +1,42 @@
+.item {
+  background-image:
+    linear-gradient(to right, #00c758e6, #05df7280), url('/home-slider-1.d79601a8.png');
+  background-size: cover;
+  background-position: center;
+}
+swiper-container::part(button-prev),
+swiper-container::part(button-next) {
+  top: 50%;
+  padding: 1rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 92%);
+  color: var(--color-primary);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all 0.2s ease;
+}
+swiper-container::part(pagination) {
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+swiper-container::part(bullet) {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 55%);
+  opacity: 1;
+  transition: all 200ms ease;
+}
+swiper-container::part(bullet-active) {
+  width: 2rem;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #fff;
+  opacity: 1;
+}

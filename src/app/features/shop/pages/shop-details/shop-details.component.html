@@ -1,0 +1,264 @@
+<nav aria-label="Breadcrumb" class="mb-6">
+  <div class="container mx-auto px-4">
+    <ol class="flex flex-wrap items-center gap-2 text-sm">
+      <li>
+        <a
+          routerLink="/"
+          class="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-slate-500 transition cursor-pointer hover:text-emerald-700"
+        >
+          <i class="fa-solid fa-house text-xs" aria-hidden="true"></i>
+          <span>Home</span>
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-slate-300">
+        <i class="fa-solid fa-chevron-right text-2xs"></i>
+      </li>
+      <li>
+        <a
+          [routerLink]="['/categories', product().category._id]"
+          class="rounded-lg px-2 py-1.5 text-slate-500 transition cursor-pointer hover:text-emerald-700"
+        >
+          {{ product().category.name }}
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-slate-300">
+        <i class="fa-solid fa-chevron-right text-2xs"></i>
+      </li>
+      <li>
+        <a
+          routerLink="/shop"
+          class="rounded-lg px-2 py-1.5 text-slate-500 transition cursor-pointer hover:text-emerald-700"
+        >
+          {{ product().subcategory[0].name }}
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-slate-300">
+        <i class="fa-solid fa-chevron-right text-2xs"></i>
+      </li>
+      <li
+        class="max-w-full truncate px-2 py-1.5 font-semibold text-slate-900 sm:max-w-xs"
+        aria-current="page"
+      >
+        Woman Brown Long Sleeve Tunic LT.CAMEL
+      </li>
+    </ol>
+  </div>
+</nav>
+<main class="min-h-screen bg-white py-8 sm:py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+      <section aria-label="Product images">
+        <div
+          class="group relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200 sm:p-8"
+        >
+          <img
+            [src]="mainImage()"
+            alt="Napolitanke Ljesnjak"
+            class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        </div>
+        <div class="mt-4 grid grid-cols-4 gap-3 sm:gap-4" aria-label="More product images">
+          @for (img of uniqueImages(); track img; let i = $index) {
+            <button
+              type="button"
+              class="aspect-square overflow-hidden rounded-xl border-2 border-transparent bg-white p-1.5 sm:p-2"
+              [class.border-emerald-600]="mainImage() === img"
+              [class.ring-2]="mainImage() === img"
+              [class.ring-emerald-100]="mainImage() === img"
+              [attr.aria-label]="'Product image ' + (i + 1)"
+              [attr.aria-pressed]="mainImage() === img"
+              (click)="selectImage(img)"
+            >
+              <img
+                [src]="img"
+                [alt]="product().title"
+                class="h-full w-full rounded-lg object-contain"
+              />
+            </button>
+          }
+        </div>
+      </section>
+      <section class="lg:pt-1">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <a
+            class="bg-[#F0FDF4] cursor-pointer text-[#15803d] text-sm px-3 py-1.5 rounded-full hover:bg-[#DCFCE7] transition"
+            >{{ product().category.name }}</a><span
+            class="bg-gray-100 text-gray-700 text-xs px-3 py-1.5 rounded-full"
+            >{{ product().brand.name }}</span
+          >
+        </div>
+        <h1 class="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl">
+          {{ product().title }}
+        </h1>
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <div
+            class="flex items-center gap-0.5 text-amber-400"
+            role="img"
+            aria-label="4.5 out of 5 stars"
+          >
+            @for (star of stars(); track $index) {
+              <i
+                [class.fa-solid]="star !== 'empty'"
+                [class.fa-regular]="star === 'empty'"
+                [class.fa-star]="star !== 'half'"
+                [class.fa-star-half-stroke]="star === 'half'"
+                aria-hidden="true"
+              ></i>
+            }
+          </div>
+          <a
+            class="text-sm text-slate-600 underline-offset-4 hover:text-emerald-700 hover:underline"
+            >{{ product().ratingsAverage }} ({{ product().ratingsQuantity }} reviews)</a
+          >
+        </div>
+        @if (product().priceAfterDiscount) {
+          <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-2xl font-bold text-slate-900 sm:text-3xl"
+              >{{ product().priceAfterDiscount }} EGP</span
+            >
+            <span class="text-lg text-slate-400 line-through">{{ product().price }} EGP</span>
+            <span class="bg-danger text-white px-2.5 py-1 text-md rounded-2xl font-semibold"
+              >save
+              {{
+                ((product().price - product().priceAfterDiscount!) / product().price) * 100
+                  | number: '1.0-0'
+              }}%</span
+            >
+          </div>
+        } @else {
+          <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-2xl font-bold text-slate-900 sm:text-3xl"
+              >{{ product().price }} EGP</span
+            >
+          </div>
+        }
+        <div class="flex items-center gap-2 mb-5 mt-3">
+          <span
+            class="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full bg-green-50 text-green-700"
+          >
+            @if (product().quantity > 0) {
+              <span class="w-2 h-2 rounded-full bg-green-500"></span>In Stock
+            } @else {
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>Out of Stock
+            }
+          </span>
+        </div>
+        <div class="border-t border-gray-100 pt-5 mb-6">
+          <p class="text-gray-600 leading-relaxed">{{ product().description }}</p>
+        </div>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            (click)="addProduct(product()._id)"
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md"
+          >
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            Add to cart
+          </button>
+          <button
+            (click)="addProductToWishlist(product().id)"
+            type="button"
+            class="grid h-11 w-11 place-items-center rounded-lg border border-slate-300 bg-white text-slate-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+            aria-label="Wishlist"
+          >
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          </button>
+        </div>
+        <hr class="my-6 border-slate-200" />
+        <dl class="grid grid-cols-[minmax(115px,0.7fr)_minmax(0,1.3fr)] gap-x-4 gap-y-3 text-sm">
+          <dt class="text-slate-500">Product Code:</dt>
+          <dd class="font-medium text-slate-800">{{ product().id }}</dd>
+          <dt class="text-slate-500">Availability:</dt>
+          @if (product().quantity !== 0) {
+            <dd class="font-medium text-emerald-700">In Stock ({{ product().quantity }})</dd>
+          } @else {
+            <dd class="font-medium text-red-700">Out of Stock</dd>
+          }
+          <dt class="text-slate-500">Type:</dt>
+          <dd class="font-medium text-slate-800">{{ product().category.name }}</dd>
+          <dt class="text-slate-500">Shipping:</dt>
+          <dd class="text-slate-700">
+            01 day shipping. <span class="text-slate-500">(Free pickup today)</span>
+          </dd>
+          <dt class="text-slate-500">Sold:</dt>
+          <dd class="text-slate-700">
+            {{ product().sold }}
+          </dd>
+        </dl>
+        <div class="border-t border-gray-100 mt-5 pt-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 bg-[#DCFCE7] text-primary rounded-full flex items-center justify-center shrink-0"
+              >
+                <svg
+                  data-prefix="fas"
+                  data-icon="truck-fast"
+                  class="svg-inline--fa fa-truck-fast h-5 w-5"
+                  role="img"
+                  viewBox="0 0 640 512"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M64 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 32 50.7 0c17 0 33.3 6.7 45.3 18.7L621.3 192c12 12 18.7 28.3 18.7 45.3L640 384c0 35.3-28.7 64-64 64l-3.3 0c-10.4 36.9-44.4 64-84.7 64s-74.2-27.1-84.7-64l-102.6 0c-10.4 36.9-44.4 64-84.7 64s-74.2-27.1-84.7-64l-3.3 0c-35.3 0-64-28.7-64-64l0-48-40 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 240c-13.3 0-24-10.7-24-24s10.7-24 24-24l176 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 144c-13.3 0-24-10.7-24-24S10.7 96 24 96l40 0zM576 288l0-50.7-45.3-45.3-50.7 0 0 96 96 0zM256 424a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm232 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-900 text-sm">Free Delivery</h4>
+                <p class="text-xs text-gray-500">Orders over $50</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 bg-[#DCFCE7] text-primary rounded-full flex items-center justify-center shrink-0"
+              >
+                <svg
+                  data-prefix="fas"
+                  data-icon="arrow-rotate-left"
+                  class="svg-inline--fa fa-arrow-rotate-left h-5 w-5"
+                  role="img"
+                  viewBox="0 0 512 512"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M256 64c-56.8 0-107.9 24.7-143.1 64l47.1 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 192c-17.7 0-32-14.3-32-32L0 32C0 14.3 14.3 0 32 0S64 14.3 64 32l0 54.7C110.9 33.6 179.5 0 256 0 397.4 0 512 114.6 512 256S397.4 512 256 512c-87 0-163.9-43.4-210.1-109.7-10.1-14.5-6.6-34.4 7.9-44.6s34.4-6.6 44.6 7.9c34.8 49.8 92.4 82.3 157.6 82.3 106 0 192-86 192-192S362 64 256 64z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-900 text-sm">30 Days Return</h4>
+                <p class="text-xs text-gray-500">Money back</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 bg-[#DCFCE7] text-primary rounded-full flex items-center justify-center shrink-0"
+              >
+                <svg
+                  data-prefix="fas"
+                  data-icon="shield-halved"
+                  class="svg-inline--fa fa-shield-halved h-5 w-5"
+                  role="img"
+                  viewBox="0 0 512 512"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-900 text-sm">Secure Payment</h4>
+                <p class="text-xs text-gray-500">100% Protected</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

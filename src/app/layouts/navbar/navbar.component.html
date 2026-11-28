@@ -1,0 +1,663 @@
+<div class="hidden lg:block border-b border-gray-100 text-sm text-gray-600">
+  <div class="w-full px-6 h-10 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-2"
+        ><i class="fa-solid fa-truck text-green-600"></i> Free Shipping on Orders 500 EGP </span
+      ><span class="flex items-center gap-2"
+        ><i class="fa-solid fa-gift text-green-600"></i> New Arrivals Daily
+      </span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="tel:+18001234567" class="flex items-center gap-2 hover:text-green-600"
+        ><i class="fa-solid fa-phone"></i> +1 (800) 123-4567 </a
+      ><a href="mailto:support@freshcart.com" class="flex items-center gap-2 hover:text-green-600"
+        ><i class="fa-regular fa-envelope"></i> support@freshcart.com </a
+      ><span class="h-4 w-px bg-gray-200"></span>
+      @if (!isLogged()) {
+        <a routerLink="/login" class="flex items-center gap-1.5 hover:text-green-600"
+          ><i class="fa-regular fa-user"></i> Sign In </a
+        ><a routerLink="/register" class="flex items-center gap-1.5 hover:text-green-600"
+          ><i class="fa-solid fa-user-plus"></i> Sign Up
+        </a>
+      } @else {
+        <button (click)="signOut()" class="flex items-center gap-1.5 hover:text-green-600">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      }
+    </div>
+  </div>
+</div>
+<nav class="sticky top-0 z-20 border-b border-gray-100 bg-white">
+  <div class="container flex items-center gap-6 px-4 py-3 2xl:gap-8">
+    <a routerLink="/" class="flex shrink-0 items-center gap-2" aria-label="FreshCart home">
+      <img src="/fresh-logo.svg" alt="" />
+    </a>
+    <form
+      role="search"
+      class="relative hidden min-w-0 flex-1 xl:block"
+      (submit)="$event.preventDefault()"
+    >
+      <label for="desktop-search" class="sr-only">Search products</label>
+      <input
+        id="desktop-search"
+        type="search"
+        placeholder="Search for products, brands and more..."
+        class="block w-full rounded-full border border-gray-200 bg-gray-50 py-3.5 ps-6 pe-14 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:ring-primary"
+      />
+      <button
+        type="submit"
+        aria-label="Search"
+        class="absolute end-1.5 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-primary text-white hover:bg-green-700 focus:ring-4 focus:ring-green-300 focus:outline-none"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+    </form>
+    <ul class="hidden shrink-0 items-center gap-7 text-lg text-secondary xl:flex">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          class="hover:text-primary"
+          >Home</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/shop"
+          routerLinkActive="text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          class="hover:text-primary"
+          >Shop</a
+        >
+      </li>
+      <li routerLinkActive="[&>button]:text-primary">
+        <button
+          id="categories-button"
+          type="button"
+          data-dropdown-toggle="categories-dropdown"
+          data-dropdown-trigger="hover"
+          class="flex cursor-pointer items-center gap-2 hover:text-primary"
+        >
+          Categories
+          <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+        </button>
+        <div
+          id="categories-dropdown"
+          class="z-10 hidden w-56 rounded-xl border border-gray-100 bg-white shadow-lg"
+        >
+          <ul class="py-2 text-base text-gray-700" aria-labelledby="categories-button">
+            <li>
+              <a
+                routerLink="/categories"
+                class="block px-4 py-2 font-semibold hover:bg-gray-50 hover:text-primary"
+                >All Categories</a
+              >
+            </li>
+            <li>
+              <a
+                routerLink="/shop"
+                [queryParams]="{ category: 'Men\'s Fashion' }"
+                class="block px-4 py-2 hover:bg-gray-50 hover:text-primary"
+                >Men's Fashion</a
+              >
+            </li>
+            <li>
+              <a
+                routerLink="/shop"
+                [queryParams]="{ category: 'Women\'s Fashion' }"
+                class="block px-4 py-2 hover:bg-gray-50 hover:text-primary"
+                >Women's Fashion</a
+              >
+            </li>
+            <li>
+              <a
+                routerLink="/shop"
+                [queryParams]="{ category: 'Electronics' }"
+                class="block px-4 py-2 hover:bg-gray-50 hover:text-primary"
+                >Electronics</a
+              >
+            </li>
+            <li>
+              <a
+                routerLink="/shop"
+                [queryParams]="{ category: 'Beauty & Health' }"
+                class="block px-4 py-2 hover:bg-gray-50 hover:text-primary"
+                >Beauty &amp; Health</a
+              >
+            </li>
+            <li>
+              <a
+                routerLink="/shop"
+                [queryParams]="{ category: 'SuperMarket' }"
+                class="block px-4 py-2 hover:bg-gray-50 hover:text-primary"
+                >SuperMarket</a
+              >
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <a
+          routerLink="/brands"
+          routerLinkActive="text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          class="hover:text-primary"
+          >Brands</a
+        >
+      </li>
+    </ul>
+    <div class="hidden shrink-0 items-center gap-3 border-e border-gray-200 pe-8 2xl:flex">
+      <span
+        class="flex size-11 items-center justify-center rounded-full bg-green-50 text-lg text-primary"
+      >
+        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+      </span>
+      <div class="leading-tight">
+        <p class="text-sm text-gray-500">Support</p>
+        <p class="text-sm font-semibold text-secondary">24/7 Help</p>
+      </div>
+    </div>
+    <div class="ms-auto flex shrink-0 items-center gap-1">
+      <div
+        role="group"
+        aria-label="Language"
+        class="me-2 hidden rounded-full border border-gray-200 bg-gray-50 p-1 sm:inline-flex"
+      >
+        <button
+          type="button"
+          aria-pressed="true"
+          class="cursor-pointer rounded-full bg-primary px-4 py-1.5 font-semibold text-white"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          aria-pressed="false"
+          lang="ar"
+          class="cursor-pointer rounded-full px-4 py-1.5 font-semibold text-gray-600 hover:text-primary"
+        >
+          عربي
+        </button>
+      </div>
+      <a
+        routerLink="/wishlist"
+        routerLinkActive="text-primary"
+        [routerLinkActiveOptions]="{ exact: true }"
+        aria-label="Wishlist"
+        class="relative flex size-11 items-center justify-center rounded-full text-2xl text-gray-500 hover:bg-gray-100 hover:text-primary"
+      >
+        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+        @if (wishlistCount() > 0 && isLogged()) {
+          <span
+            class="absolute top-0.5 right-0.5 size-[18px] rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white"
+            >{{ wishlistCount() }}</span
+          >
+        }
+      </a>
+      <a
+        routerLink="/cart"
+        routerLinkActive="text-primary"
+        [routerLinkActiveOptions]="{ exact: true }"
+        aria-label="Cart"
+        class="relative flex size-11 items-center justify-center rounded-full text-2xl text-gray-500 hover:bg-gray-100 hover:text-primary"
+      >
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        @if (numOfCartItems() > 0 && isLogged()) {
+          <span
+            class="absolute top-0.5 right-0.5 size-[18px] rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white"
+            >{{ numOfCartItems() }}</span
+          >
+        }
+      </a>
+      @if (!isLogged()) {
+        <a
+          routerLink="/login"
+          class="ms-4 hidden items-center gap-2 rounded-full bg-primary px-8 py-3 text-lg font-semibold text-white hover:bg-green-700 focus:ring-4 focus:ring-green-300 focus:outline-none xl:inline-flex"
+        >
+          <i class="fa-regular fa-user text-base" aria-hidden="true"></i>
+          Sign In
+        </a>
+      } @else {
+        <div class="relative">
+          <button
+            type="button"
+            (click)="toggleAccountMenu()"
+            class="relative p-2.5 rounded-full hover:bg-emerald-50 transition-colors group"
+            title="Account"
+            [attr.aria-expanded]="isAccountMenuOpen()"
+          >
+            <svg
+              class="w-6 h-6 text-slate-500 group-hover:text-emerald-600 transition-colors"
+              viewBox="0 0 512 512"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M406.5 399.6C387.4 352.9 341.5 320 288 320l-64 0c-53.5 0-99.4 32.9-118.5 79.6-35.6-37.3-57.5-87.9-57.5-143.6 0-114.9 93.1-208 208-208s208 93.1 208 208c0 55.7-21.9 106.2-57.5 143.6zm-40.1 32.7C334.4 452.4 296.6 464 256 464s-78.4-11.6-110.5-31.7c7.3-36.7 39.7-64.3 78.5-64.3l64 0c38.8 0 71.2 27.6 78.5 64.3zM256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm0-272a40 40 0 1 1 0-80 40 40 0 0 1 0 80zm-88-40a88 88 0 1 0 176 0 88 88 0 1 0-176 0z"
+              />
+            </svg>
+          </button>
+          @if (isAccountMenuOpen()) {
+            <div
+              class="absolute end-0 top-full z-50 mt-2 w-64 origin-top-right rounded-2xl border border-slate-100 bg-white shadow-xl animate-in fade-in zoom-in-95 duration-200"
+            >
+              <div class="py-2">
+                <a
+                  routerLink="/profile"
+                  (click)="closeAccountMenu()"
+                  class="group flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-600"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
+                    />
+                  </svg>
+                  <span>My Profile</span>
+                </a>
+                <a
+                  routerLink="/allorders"
+                  (click)="closeAccountMenu()"
+                  class="group flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-600"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3.75 6.75h16.5v12.5a1.25 1.25 0 0 1-1.25 1.25H5a1.25 1.25 0 0 1-1.25-1.25V6.75Z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M8.25 6.75V5.5A2.5 2.5 0 0 1 10.75 3h2.5a2.5 2.5 0 0 1 2.5 2.5v1.25M3.75 10.5h16.5"
+                    />
+                  </svg>
+                  <span>My Orders</span>
+                </a>
+                <a
+                  routerLink="/wishlist"
+                  (click)="closeAccountMenu()"
+                  class="group flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-600"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M20.84 8.61a5.5 5.5 0 0 0-7.78-7.78L12 1.89l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 19.45l8.84-10.84Z"
+                    />
+                  </svg>
+                  <span>My Wishlist</span>
+                </a>
+                <a
+                  routerLink="/profile/addresses"
+                  (click)="closeAccountMenu()"
+                  class="group flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-600"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 21s7-5.25 7-11a7 7 0 1 0-14 0c0 5.75 7 11 7 11Z"
+                    />
+                    <circle cx="12" cy="10" r="2.25" />
+                  </svg>
+                  <span>Addresses</span>
+                </a>
+                <a
+                  routerLink="/profile/settings"
+                  (click)="closeAccountMenu()"
+                  class="group flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-600"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-5 w-5 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-600"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 15.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m19.4 15 .04.04a1.75 1.75 0 0 1-2.47 2.47l-.04-.04a1.75 1.75 0 0 0-2.98 1.24v.06a1.75 1.75 0 0 1-3.5 0v-.06a1.75 1.75 0 0 0-2.98-1.24l-.04.04a1.75 1.75 0 1 1-2.47-2.47l.04-.04a1.75 1.75 0 0 0-1.24-2.98H3.7a1.75 1.75 0 0 1 0-3.5h.06a1.75 1.75 0 0 0 1.24-2.98l-.04-.04a1.75 1.75 0 1 1 2.47-2.47l.04.04a1.75 1.75 0 0 0 2.98-1.24V3.7a1.75 1.75 0 0 1 3.5 0v.06a1.75 1.75 0 0 0 2.98 1.24l.04-.04a1.75 1.75 0 0 1 2.47 2.47l-.04.04a1.75 1.75 0 0 0 1.24 2.98h.06a1.75 1.75 0 0 1 0 3.5h-.06A1.75 1.75 0 0 0 19.4 15Z"
+                    />
+                  </svg>
+                  <span>Settings</span>
+                </a>
+              </div>
+              <div class="border-t border-slate-100 py-2">
+                <button
+                  type="button"
+                  (click)="closeAccountMenu(); signOut()"
+                  class="group flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm text-red-500 transition-colors hover:bg-red-50"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    class="h-5 w-5 shrink-0 text-red-400 transition-colors group-hover:text-red-500"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M18 12H9m0 0 3-3m-3 3 3 3"
+                    />
+                  </svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+      <button
+        type="button"
+        #menuButton
+        data-drawer-target="mobile-drawer"
+        data-drawer-show="mobile-drawer"
+        data-drawer-placement="right"
+        aria-controls="mobile-drawer"
+        aria-label="Open menu"
+        class="ms-2 flex size-12 cursor-pointer items-center justify-center rounded-full bg-primary text-xl text-white hover:bg-green-700 focus:ring-4 focus:ring-green-300 focus:outline-none xl:hidden"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+<div
+  id="mobile-drawer"
+  tabindex="-1"
+  aria-label="Main menu"
+  class="fixed top-0 right-0 z-40 h-screen w-full max-w-sm translate-x-full overflow-y-auto bg-white transition-transform xl:hidden"
+>
+  <div class="flex items-center justify-between border-b border-gray-100 bg-gray-50 px-5 py-4">
+    <a
+      routerLink="/"
+      data-drawer-hide="mobile-drawer"
+      (click)="menuButton.focus()"
+      class="flex items-center gap-2"
+      aria-label="FreshCart home"
+    >
+      <img src="/fresh-logo.svg" alt="" />
+    </a>
+    <button
+      type="button"
+      data-drawer-hide="mobile-drawer"
+      (click)="menuButton.focus()"
+      aria-controls="mobile-drawer"
+      aria-label="Close menu"
+      class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-gray-200/70 text-xl text-gray-600 hover:bg-gray-200"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="border-b border-gray-100 p-5">
+    <form role="search" class="relative" (submit)="$event.preventDefault()">
+      <label for="mobile-search" class="sr-only">Search products</label>
+      <input
+        id="mobile-search"
+        type="search"
+        placeholder="Search products..."
+        class="block w-full rounded-xl border border-gray-200 bg-gray-50 py-3 ps-4 pe-12 text-gray-900 placeholder:text-gray-400 focus:border-primary focus:ring-primary"
+      />
+      <button
+        type="submit"
+        aria-label="Search"
+        class="absolute end-2 top-1/2 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-primary text-white hover:bg-green-700"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+  <div class="px-5">
+    <ul class="space-y-1 border-b border-gray-100 py-4 text-lg text-secondary">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="bg-green-50 text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="block rounded-lg px-4 py-3 hover:bg-gray-50 hover:text-primary"
+        >
+          Home
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/shop"
+          routerLinkActive="bg-green-50 text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="block rounded-lg px-4 py-3 hover:bg-gray-50 hover:text-primary"
+        >
+          Shop
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/categories"
+          routerLinkActive="bg-green-50 text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="block rounded-lg px-4 py-3 hover:bg-gray-50 hover:text-primary"
+        >
+          Categories
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/brands"
+          routerLinkActive="bg-green-50 text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="block rounded-lg px-4 py-3 hover:bg-gray-50 hover:text-primary"
+        >
+          Brands
+        </a>
+      </li>
+    </ul>
+    <ul class="space-y-2 border-b border-gray-100 py-4 text-lg text-secondary">
+      <li>
+        <a
+          routerLink="/wishlist"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="flex items-center gap-4 rounded-lg px-4 py-2 hover:bg-gray-50"
+        >
+          <span
+            class="flex size-10 items-center justify-center rounded-full bg-red-50 text-red-500"
+          >
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          </span>
+          Wishlist
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/cart"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="flex items-center gap-4 rounded-lg px-4 py-2 hover:bg-gray-50"
+        >
+          <span
+            class="flex size-10 items-center justify-center rounded-full bg-green-50 text-primary"
+          >
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          </span>
+          Cart
+        </a>
+      </li>
+    </ul>
+    <div class="flex items-center justify-between border-b border-gray-100 py-4">
+      <span class="flex items-center gap-3 px-4 text-lg text-secondary">
+        <i class="fa-solid fa-globe text-gray-500" aria-hidden="true"></i>
+        Language
+      </span>
+      <div
+        role="group"
+        aria-label="Language"
+        class="inline-flex rounded-full border border-gray-200 bg-gray-50 p-1"
+      >
+        <button
+          type="button"
+          aria-pressed="true"
+          class="cursor-pointer rounded-full bg-primary px-4 py-1.5 font-semibold text-white"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          aria-pressed="treu"
+          lang="ar"
+          class="cursor-pointer rounded-full px-4 py-1.5 font-semibold text-gray-600 hover:text-primary"
+        >
+          عربي
+        </button>
+      </div>
+    </div>
+    @if (!isLogged()) {
+      <div class="grid grid-cols-2 gap-3 py-5">
+        <a
+          routerLink="/login"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="rounded-xl border-2 border-primary bg-primary py-3 text-center text-lg font-semibold text-white hover:bg-green-700"
+        >
+          Sign In
+        </a>
+        <a
+          routerLink="/register"
+          data-drawer-hide="mobile-drawer"
+          (click)="menuButton.focus()"
+          class="rounded-xl border-2 border-primary py-3 text-center text-lg font-semibold text-primary hover:bg-green-50"
+        >
+          Sign Up
+        </a>
+      </div>
+    } @else {
+      <div class="space-y-1 p-4">
+        <a
+          routerLink="/profile"
+          class="flex items-center gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-primary-50"
+        >
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="h-5 w-5 text-gray-500"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"
+              />
+            </svg>
+          </div>
+          <span class="font-medium text-gray-700"> My Profile </span>
+        </a>
+        <button
+          (click)="signOut()"
+          type="button"
+          class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-red-50"
+        >
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="h-5 w-5 text-red-500"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15"
+              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 12H9m0 0 3-3m-3 3 3 3" />
+            </svg>
+          </div>
+          <span class="font-medium text-red-600"> Sign Out </span>
+        </button>
+      </div>
+    }
+    <div class="mb-5 flex items-center gap-4 rounded-xl border border-green-100 bg-green-50 p-4">
+      <span
+        class="flex size-11 shrink-0 items-center justify-center rounded-full bg-green-100 text-lg text-primary"
+      >
+        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+      </span>
+      <div>
+        <p class="font-semibold text-secondary">Need Help?</p>
+        <a href="mailto:support@freshcart.com" class="text-primary hover:underline"
+          >Contact Support</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

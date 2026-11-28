@@ -1,0 +1,425 @@
+<main class="min-w-0 flex-1">
+  <div class="space-y-6">
+    <div class="mb-6">
+      <h2 class="text-xl font-bold text-gray-900">Account Settings</h2>
+      <p class="mt-1 text-sm text-gray-500">
+        Update your profile information and change your password
+      </p>
+    </div>
+    <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+      <div class="p-6 sm:p-8">
+        <div class="mb-6 flex items-center gap-4">
+          <div
+            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10"
+          >
+            <i class="fa-solid fa-user text-xl text-primary" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold text-gray-900">Profile Information</h3>
+            <p class="text-sm text-gray-500">Your personal details</p>
+          </div>
+          <button
+            type="button"
+            (click)="openEditProfile()"
+            class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+          >
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            Edit
+          </button>
+        </div>
+        <dl class="divide-y divide-gray-100 rounded-2xl border border-gray-100 bg-gray-50/70 px-4">
+          <div
+            class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <dt class="text-sm text-gray-500">Full Name</dt>
+            <dd class="break-words text-sm font-semibold text-gray-900">
+              {{ userData.name }}
+            </dd>
+          </div>
+          <div
+            class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <dt class="text-sm text-gray-500">Email Address</dt>
+            <dd class="break-all text-sm font-semibold text-gray-900">
+              {{ userData.email }}
+            </dd>
+          </div>
+          <div
+            class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <dt class="text-sm text-gray-500">Phone Number</dt>
+            <dd class="text-sm font-semibold text-gray-900">01XXXXXXXXX</dd>
+          </div>
+        </dl>
+        <div class="mt-3 bg-gray-50 p-6 sm:p-8 rounded-lg">
+          <h3 class="mb-4 font-bold text-gray-900">Account Information</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-gray-500">User ID</span>
+              <span class="font-mono text-gray-700">{{ userId }}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-gray-500">Role</span>
+              <span class="rounded-lg bg-primary/10 px-3 py-1 font-medium capitalize text-primary">
+                {{ userData.role }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (isEditProfileOpen()) {
+      <div
+        class="fixed min-h-full inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/50 p-4 backdrop-blur-sm"
+        (click)="closeEditProfile()"
+      >
+        <section
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-profile-title"
+          class="my-auto w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl"
+          (click)="$event.stopPropagation()"
+        >
+          <div
+            class="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-5 sm:px-8"
+          >
+            <div>
+              <h2 id="edit-profile-title" class="text-xl font-bold text-gray-900">Edit Profile</h2>
+              <p class="mt-1 text-sm text-gray-500">Update your personal information</p>
+            </div>
+            <button
+              type="button"
+              (click)="closeEditProfile()"
+              aria-label="Close edit profile"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+            >
+              <svg
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <form
+            [formGroup]="updateProfileForm"
+            (ngSubmit)="submitForm($event)"
+            class="space-y-5 px-6 py-6 sm:px-8"
+          >
+            <div>
+              <label for="fullName" class="mb-2 block text-sm font-medium text-gray-700">
+                Full Name
+              </label>
+              <input
+                id="fullName"
+                type="text"
+                formControlName="name"
+                placeholder="Enter your name"
+                class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.focus:border-rose-300]="
+                  updateProfileForm.get('name')?.invalid && updateProfileForm.get('name')?.touched
+                "
+                [class.border-rose-300!]="
+                  updateProfileForm.get('name')?.invalid && updateProfileForm.get('name')?.touched
+                "
+                [class.focus:ring-red-500/20]="
+                  updateProfileForm.get('name')?.invalid && updateProfileForm.get('name')?.touched
+                "
+              />
+              @if (
+                updateProfileForm.get('name')?.invalid && updateProfileForm.get('name')?.touched
+              ) {
+                @if (updateProfileForm.get('name')?.hasError('minlength')) {
+                  <p class="mt-1 text-xs font-semibold text-rose-600">
+                    Name must be at least 2 characters.
+                  </p>
+                } @else if (updateProfileForm.get('name')?.hasError('required')) {
+                  <p class="mt-1 text-xs font-semibold text-rose-600">*Please enter your name</p>
+                }
+              }
+            </div>
+            <div>
+              <label for="emailAddress" class="mb-2 block text-sm font-medium text-gray-700">
+                Email Address
+              </label>
+              <input
+                id="emailAddress"
+                type="email"
+                formControlName="email"
+                placeholder="Enter your email"
+                class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.focus:border-rose-300]="
+                  updateProfileForm.get('email')?.invalid && updateProfileForm.get('email')?.touched
+                "
+                [class.border-rose-300!]="
+                  updateProfileForm.get('email')?.invalid && updateProfileForm.get('email')?.touched
+                "
+                [class.focus:ring-red-500/20]="
+                  updateProfileForm.get('email')?.invalid && updateProfileForm.get('email')?.touched
+                "
+              />
+              @if (
+                updateProfileForm.get('email')?.invalid && updateProfileForm.get('email')?.touched
+              ) {
+                @if (updateProfileForm.get('email')?.hasError('required')) {
+                  <p class="mt-1 text-xs font-semibold text-rose-600">
+                    *Please enter your email address.
+                  </p>
+                } @else if (updateProfileForm.get('email')?.hasError('email')) {
+                  <p class="mt-1 text-xs font-semibold text-rose-600">
+                    Please enter a valid email address.
+                  </p>
+                }
+              }
+            </div>
+            <div>
+              <label for="phoneNumber" class="mb-2 block text-sm font-medium text-gray-700">
+                Phone Number
+              </label>
+              <input
+                id="phoneNumber"
+                type="tel"
+                formControlName="phone"
+                placeholder="01xxxxxxxxx"
+                class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.focus:border-rose-300]="
+                  updateProfileForm.get('phone')?.invalid && updateProfileForm.get('phone')?.touched
+                "
+                [class.border-rose-300!]="
+                  updateProfileForm.get('phone')?.invalid && updateProfileForm.get('phone')?.touched
+                "
+                [class.focus:ring-red-500/20]="
+                  updateProfileForm.get('phone')?.invalid && updateProfileForm.get('phone')?.touched
+                "
+              />
+              @if (
+                updateProfileForm.get('phone')?.invalid && updateProfileForm.get('phone')?.touched
+              ) {
+                @if (updateProfileForm.get('phone')?.hasError('required')) {
+                  <p class="mt-1 text-xs font-semibold text-rose-600">
+                    *Please enter your phone number.
+                  </p>
+                } @else if (updateProfileForm.get('phone')?.hasError('pattern')) {
+                  <p class="mt-1 text-xs font-semibold text-rose-600">
+                    Please enter a valid Egyptian phone number.
+                  </p>
+                }
+              }
+            </div>
+            @if (messageError()) {
+              <p class="text-sm font-semibold text-rose-600" role="alert">
+                {{ messageError() }}
+              </p>
+            }
+            <div
+              class="flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end"
+            >
+              <button
+                type="button"
+                (click)="closeEditProfile()"
+                class="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                [disabled]="loading()"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                @if (loading()) {
+                  Saving...
+                } @else {
+                  <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                  Save Changes
+                }
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    }
+    <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+      <div class="p-6 sm:p-8">
+        <div class="mb-6 flex items-center gap-4">
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-100">
+            <i class="fa-solid fa-lock text-xl text-amber-600" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-900">Change Password</h3>
+            <p class="text-sm text-gray-500">Update your account password</p>
+          </div>
+        </div>
+        <form
+          [formGroup]="changePasswordForm"
+          (ngSubmit)="submitPasswordChange($event)"
+          class="space-y-5"
+        >
+          @if (passwordMessageError()) {
+            <p
+              class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+              role="alert"
+            >
+              {{ passwordMessageError() }}
+            </p>
+          }
+          <div>
+            <label for="currentPassword" class="mb-2 block text-sm font-medium text-gray-700">
+              Current Password
+            </label>
+            <div class="relative">
+              <input
+                id="currentPassword"
+                [type]="showCurrentPassword ? 'text' : 'password'"
+                formControlName="currentPassword"
+                placeholder="Enter your current password"
+                autocomplete="current-password"
+                class="w-full rounded-xl border border-gray-200 px-4 py-3 pr-12 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.border-rose-300]="
+                  changePasswordForm.get('currentPassword')?.invalid &&
+                  changePasswordForm.get('currentPassword')?.touched
+                "
+              />
+              <button
+                type="button"
+                (click)="showCurrentPassword = !showCurrentPassword"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600"
+                [attr.aria-label]="
+                  showCurrentPassword ? 'Hide current password' : 'Show current password'
+                "
+              >
+                <i
+                  class="fa-solid text-base"
+                  [class.fa-eye]="!showCurrentPassword"
+                  [class.fa-eye-slash]="showCurrentPassword"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            @if (
+              changePasswordForm.get('currentPassword')?.hasError('required') &&
+              changePasswordForm.get('currentPassword')?.touched
+            ) {
+              <p class="mt-1 text-xs font-semibold text-rose-600">
+                Please enter your current password.
+              </p>
+            }
+          </div>
+          <div>
+            <label for="newPassword" class="mb-2 block text-sm font-medium text-gray-700">
+              New Password
+            </label>
+            <div class="relative">
+              <input
+                id="newPassword"
+                [type]="showNewPassword ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Enter your new password"
+                autocomplete="new-password"
+                class="w-full rounded-xl border border-gray-200 px-4 py-3 pr-12 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.border-rose-300]="
+                  changePasswordForm.get('password')?.invalid &&
+                  changePasswordForm.get('password')?.touched
+                "
+              />
+              <button
+                type="button"
+                (click)="showNewPassword = !showNewPassword"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600"
+                [attr.aria-label]="showNewPassword ? 'Hide new password' : 'Show new password'"
+              >
+                <i
+                  class="fa-solid text-base"
+                  [class.fa-eye]="!showNewPassword"
+                  [class.fa-eye-slash]="showNewPassword"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            @if (
+              changePasswordForm.get('password')?.hasError('required') &&
+              changePasswordForm.get('password')?.touched
+            ) {
+              <p class="mt-1 text-xs font-semibold text-rose-600">Please enter a new password.</p>
+            } @else if (
+              changePasswordForm.get('password')?.hasError('minlength') &&
+              changePasswordForm.get('password')?.touched
+            ) {
+              <p class="mt-1 text-xs font-semibold text-rose-600">
+                Password must be at least 6 characters.
+              </p>
+            }
+          </div>
+          <div>
+            <label for="confirmPassword" class="mb-2 block text-sm font-medium text-gray-700">
+              Confirm New Password
+            </label>
+            <div class="relative">
+              <input
+                id="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                formControlName="rePassword"
+                placeholder="Confirm your new password"
+                autocomplete="new-password"
+                class="w-full rounded-xl border border-gray-200 px-4 py-3 pr-12 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.border-rose-300]="
+                  (changePasswordForm.get('rePassword')?.invalid ||
+                    changePasswordForm.hasError('passwordMismatch')) &&
+                  changePasswordForm.get('rePassword')?.touched
+                "
+              />
+              <button
+                type="button"
+                (click)="showConfirmPassword = !showConfirmPassword"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600"
+                [attr.aria-label]="
+                  showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
+                "
+              >
+                <i
+                  class="fa-solid text-base"
+                  [class.fa-eye]="!showConfirmPassword"
+                  [class.fa-eye-slash]="showConfirmPassword"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+            @if (
+              changePasswordForm.get('rePassword')?.hasError('required') &&
+              changePasswordForm.get('rePassword')?.touched
+            ) {
+              <p class="mt-1 text-xs font-semibold text-rose-600">
+                Please confirm your new password.
+              </p>
+            } @else if (
+              changePasswordForm.hasError('passwordMismatch') &&
+              changePasswordForm.get('rePassword')?.touched
+            ) {
+              <p class="mt-1 text-xs font-semibold text-rose-600">The passwords do not match.</p>
+            }
+          </div>
+          <div class="pt-4">
+            <button
+              type="submit"
+              [disabled]="changePasswordLoading()"
+              class="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-6 py-3 font-semibold text-white shadow-lg shadow-amber-600/25 transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              @if (changePasswordLoading()) {
+                <i class="fa-solid fa-spinner fa-spin text-sm" aria-hidden="true"></i>
+                Updating...
+              } @else {
+                <i class="fa-solid fa-lock text-sm" aria-hidden="true"></i>
+                Change Password
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,345 @@
+@if (allUserOders().length !== 0) {
+  <section>
+    <div class="container mx-auto px-4 py-8">
+      <div class="mb-8">
+        <nav class="flex items-center gap-2 text-sm text-gray-500 mb-6">
+          <a class="hover:text-green-600 transition" routerLink="/">Home</a
+          ><span class="text-gray-300">/</span
+          ><span class="text-gray-900 font-medium">My Orders</span>
+        </nav>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div
+              class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shadow-lg shadow-green-500/25"
+            >
+              <svg
+                class="h-5 w-5 shrink-0 text-2xl text-white"
+                viewBox="0 0 448 512"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M369.4 128l-34.3-48-222.1 0-34.3 48 290.7 0zM0 148.5c0-13.3 4.2-26.3 11.9-37.2L60.9 42.8C72.9 26 92.3 16 112.9 16l222.1 0c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 148.5z"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">My Orders</h1>
+              <p class="text-gray-500 text-sm mt-0.5">
+                Track and manage your {{ numberOfOrders() }} orders
+              </p>
+            </div>
+          </div>
+          <a
+            class="self-start cursor-pointer sm:self-auto text-green-600 hover:text-green-700 font-medium flex items-center gap-2 px-4 py-2 rounded-xl hover:bg-green-50 transition-all text-sm"
+            routerLink="/shop"
+            ><svg
+              class="h-4 w-4 shrink-0 text-xs"
+              viewBox="0 0 448 512"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M160 80c0-35.3 28.7-64 64-64s64 28.7 64 64l0 48-128 0 0-48zm-48 48l-64 0c-26.5 0-48 21.5-48 48L0 384c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-208c0-26.5-21.5-48-48-48l-64 0 0-48c0-61.9-50.1-112-112-112S112 18.1 112 80l0 48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
+              ></path>
+            </svg>
+            Continue Shopping</a
+          >
+        </div>
+      </div>
+      <div class="space-y-4">
+        @for (order of allUserOders(); track $index) {
+          <div
+            class="bg-white rounded-2xl border transition-all duration-300 overflow-hidden border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200"
+          >
+            <div class="p-5 sm:p-6">
+              <div class="flex gap-5">
+                <div class="relative shrink-0">
+                  <div
+                    [routerLink]="[
+                      '/shop',
+                      order.cartItems[0]?.product.id,
+                      order.cartItems[0]?.product.category.slug,
+                    ]"
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br cursor-pointer from-gray-50 to-white border border-gray-100 p-2.5 overflow-hidden"
+                  >
+                    <img
+                      [alt]="order.cartItems[0]?.product?.title ?? 'Order product'"
+                      class="w-full h-full object-contain"
+                      [src]="order.cartItems[0]?.product?.imageCover"
+                    />
+                  </div>
+                  @if (order.cartItems.length - 1 !== 0) {
+                    <div
+                      class="absolute -top-2 -right-2 w-7 h-7 bg-gray-900 text-white text-xs font-bold rounded-full flex items-center justify-center shadow-lg"
+                    >
+                      {{ order.cartItems.length - 1 }}
+                    </div>
+                  }
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                      @if (!order.isDelivered) {
+                        <div
+                          class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 rounded-lg mb-2"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5 shrink-0 text-xs text-amber-600"
+                            viewBox="0 0 512 512"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              fill="currentColor"
+                              d="M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"
+                            ></path>
+                          </svg>
+                          <span class="text-xs font-semibold text-amber-600">Processing</span>
+                        </div>
+                      } @else {
+                        <div
+                          class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-100 rounded-lg mb-2"
+                        >
+                          <svg
+                            class="h-3.5 w-3.5 shrink-0 text-green-600"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="m5 12 4 4L19 6"></path>
+                          </svg>
+                          <span class="text-xs font-semibold text-green-600">Delevered</span>
+                        </div>
+                      }
+                      <h3 class="font-bold text-gray-900 text-lg flex items-center gap-2">
+                        <svg
+                          class="h-3 w-3 shrink-0 text-xs text-gray-400"
+                          viewBox="0 0 512 512"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            fill="currentColor"
+                            d="M214.7 .7c17.3 3.7 28.3 20.7 24.6 38l-19.1 89.3 126.5 0 22-102.7C372.4 8 389.4-3 406.7 .7s28.3 20.7 24.6 38L412.2 128 480 128c17.7 0 32 14.3 32 32s-14.3 32-32 32l-81.6 0-27.4 128 67.8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-81.6 0-22 102.7c-3.7 17.3-20.7 28.3-38 24.6s-28.3-20.7-24.6-38l19.1-89.3-126.5 0-22 102.7c-3.7 17.3-20.7 28.3-38 24.6s-28.3-20.7-24.6-38L99.8 384 32 384c-17.7 0-32-14.3-32-32s14.3-32 32-32l81.6 0 27.4-128-67.8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l81.6 0 22-102.7C180.4 8 197.4-3 214.7 .7zM206.4 192l-27.4 128 126.5 0 27.4-128-126.5 0z"
+                          ></path>
+                        </svg>
+                        {{ order.id }}
+                      </h3>
+                    </div>
+                    <span class="text-gray-500 font-semibold transition-all hover:text-green-500">{{
+                      order.paymentMethodType
+                    }}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4">
+                    <span class="flex items-center gap-1.5"
+                      ><svg
+                        class="h-3.5 w-3.5 shrink-0 text-xs text-gray-400"
+                        viewBox="0 0 448 512"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-32c0-17.7 14.3-32 32-32zM64 240l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 368l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"
+                        ></path>
+                      </svg>
+                      {{ order.createdAt | date: 'MMM d, y' }}</span
+                    ><span class="w-1 h-1 rounded-full bg-gray-300"></span
+                    ><span class="flex items-center gap-1.5"
+                      ><svg
+                        class="h-5 w-5 shrink-0 text-xs text-gray-400"
+                        viewBox="0 0 448 512"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M369.4 128l-34.3-48-222.1 0-34.3 48 290.7 0zM0 148.5c0-13.3 4.2-26.3 11.9-37.2L60.9 42.8C72.9 26 92.3 16 112.9 16l222.1 0c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 148.5z"
+                        ></path>
+                      </svg>
+                      {{ order.cartItems.length }} items</span
+                    >
+                    @if (order.shippingAddress) {
+                      <span class="w-1 h-1 rounded-full bg-gray-300"></span
+                      ><span class="flex items-center gap-1.5"
+                        ><svg
+                          class="h-3.5 w-3.5 shrink-0 text-xs text-gray-400"
+                          viewBox="0 0 384 512"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            fill="currentColor"
+                            d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"
+                          ></path>
+                        </svg>
+                        {{ order.shippingAddress.city }} - {{ order.shippingAddress.details }}</span
+                      >
+                    }
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <span class="text-2xl font-bold text-gray-900">{{
+                        order.totalOrderPrice
+                      }}</span><span class="text-sm font-medium text-gray-400 ml-1">EGP</span>
+                    </div>
+                    <button
+                      type="button"
+                      (click)="toggleDetails(order._id)"
+                      [attr.aria-expanded]="expandedOrderId() === order._id"
+                      [attr.aria-controls]="'order-details-' + order._id"
+                      [class.bg-green-600]="expandedOrderId() === order._id"
+                      [class.text-white]="expandedOrderId() === order._id"
+                      [class.hover:bg-green-700]="expandedOrderId() === order._id"
+                      [class.bg-gray-100]="expandedOrderId() !== order._id"
+                      [class.text-gray-700]="expandedOrderId() !== order._id"
+                      [class.hover:bg-gray-200]="expandedOrderId() !== order._id"
+                      class="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors"
+                    >
+                      {{ expandedOrderId() === order._id ? 'Hide Details' : 'Details' }}
+                      <svg
+                        class="h-3.5 w-3.5 shrink-0 transition-transform duration-200"
+                        [class.rotate-180]="expandedOrderId() === order._id"
+                        viewBox="0 0 448 512"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            @if (expandedOrderId() === order._id) {
+              <div
+                [id]="'order-details-' + order._id"
+                class="border-t border-gray-100 bg-gray-50/70 px-5 py-6 sm:px-6"
+              >
+                <div class="mb-5 flex items-center justify-between gap-3">
+                  <div>
+                    <h4 class="font-bold text-gray-900">Order Details</h4>
+                    <p class="mt-1 text-sm text-gray-500">
+                      {{ order.cartItems.length }} items in this order
+                    </p>
+                  </div>
+                  <span
+                    class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-600 ring-1 ring-gray-200"
+                  >
+                    {{ order.paymentMethodType }}
+                  </span>
+                </div>
+                <div class="space-y-3">
+                  @for (item of order.cartItems; track item._id) {
+                    <div
+                      class="flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-3"
+                    >
+                      <div
+                        [routerLink]="['/shop', item.product.id, item.product.category.slug]"
+                        class="flex h-16 w-16 shrink-0 items-center cursor-pointer justify-center overflow-hidden rounded-lg bg-gray-50 p-1"
+                      >
+                        <img
+                          class="h-full w-full object-contain"
+                          [src]="item.product.imageCover"
+                          [alt]="item.product.title"
+                        />
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold text-gray-900">
+                          {{ item.product.title }}
+                        </p>
+                        <p class="truncate text-sm font-medium text-gray-400">
+                          {{ item.product.category.name }}
+                        </p>
+                        <p class="mt-1 text-xs text-gray-500">Quantity: {{ item.count }}</p>
+                      </div>
+                      <p class="shrink-0 text-sm font-bold text-gray-900">{{ item.price }} EGP</p>
+                    </div>
+                  }
+                </div>
+                <div class="mt-5 grid gap-3 border-t border-gray-200 pt-4 text-sm sm:grid-cols-2">
+                  <div class="flex justify-between gap-3">
+                    <span class="text-gray-500">Shipping :</span>
+                    @if (order.shippingPrice != 0) {
+                      <span class="font-medium text-gray-800">{{ order.shippingPrice }} EGP</span>
+                    } @else {
+                      <span class="font-medium text-green-500">Free</span>
+                    }
+                  </div>
+                  <div class="flex justify-between gap-3">
+                    <span class="text-gray-500">Tax :</span>
+                    @if (order.shippingPrice != 0) {
+                      <span class="font-medium text-gray-800">{{ order.taxPrice }} EGP</span>
+                    } @else {
+                      <span class="font-medium text-green-500">Free</span>
+                    }
+                  </div>
+                  @if (order.shippingAddress; as address) {
+                    <div class="sm:col-span-2">
+                      <p class="text-gray-500">Shipping address :</p>
+                      <p class="mt-1 font-medium text-green-500">
+                        {{ address.city }}{{ address.details ? ', ' + address.details : '' }}
+                      </p>
+                      <p class="text-gray-500">Phone :</p>
+                      <p class="mt-1 text-green-500">{{ address.phone }}</p>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="mx-auto max-w-5xl px-4 py-10">
+    <div class="flex min-h-[60vh] items-center justify-center px-4">
+      <div class="max-w-sm text-center">
+        <div
+          class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-2xl bg-gray-100"
+        >
+          <svg
+            class="h-10 w-10 text-gray-400"
+            viewBox="0 0 640 512"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill="currentColor"
+              d="M560.3 237.2c10.4 11.8 28.3 14.4 41.8 5.5 14.7-9.8 18.7-29.7 8.9-44.4l-48-72c-2.8-4.2-6.6-7.7-11.1-10.2L351.4 4.7c-19.3-10.7-42.8-10.7-62.2 0L88.8 116c-5.4 3-9.7 7.4-12.6 12.8L27.7 218.7c-12.6 23.4-3.8 52.5 19.6 65.1l33 17.7 0 53.3c0 23 12.4 44.3 32.4 55.7l176 99.7c19.6 11.1 43.5 11.1 63.1 0l176-99.7c20.1-11.4 32.4-32.6 32.4-55.7l0-117.5zm-240-9.8L170.2 144 320.3 60.6 470.4 144 320.3 227.4zm-41.5 50.2l-21.3 46.2-165.8-88.8 25.4-47.2 161.7 89.8z"
+            ></path>
+          </svg>
+        </div>
+        <h2 class="mb-2 text-2xl font-bold text-gray-900">No orders yet</h2>
+        <p class="mb-8 text-sm leading-relaxed text-gray-500">
+          When you place orders, they'll appear here<br />
+          so you can track them.
+        </p>
+        <a
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-green-600/20 transition-all hover:bg-green-700 sm:w-auto"
+          routerLink="/shop"
+        >
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M160 80c0-35.3 28.7-64 64-64s64 28.7 64 64l0 48-128 0 0-48zm-48 48l-64 0c-26.5 0-48 21.5-48 48L0 384c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-208c0-26.5-21.5-48-48-48l-64 0 0-48c0-61.9-50.1-112-112-112S112 18.1 112 80l0 48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
+            ></path>
+          </svg>
+          Start Shopping
+        </a>
+      </div>
+    </div>
+  </section>
+}

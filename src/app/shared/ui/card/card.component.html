@@ -1,0 +1,78 @@
+<article
+  class="group grid grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-gray-200 bg-white p-4 transition hover:shadow-lg"
+>
+  <div class="relative grid place-items-center">
+    <img [src]="product().imageCover" [alt]="product().title" class="h-60 w-full object-contain" />
+    @if (product().priceAfterDiscount) {
+      <div class="absolute top-3 left-3">
+        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded"
+          >-{{
+            ((product().price - product().priceAfterDiscount!) / product().price) * 100
+              | number: '1.0-0'
+          }}%</span
+        >
+      </div>
+    }
+    <div class="absolute top-0 right-0 grid gap-2">
+      <button
+        (click)="addProductToWishlist(product().id)"
+        type="button"
+        aria-label="Add to wishlist"
+        class="grid size-9 cursor-pointer place-items-center rounded-full border border-gray-200 bg-white text-secondary shadow-sm transition hover:text-danger"
+      >
+        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        aria-label="Compare"
+        class="grid size-9 cursor-pointer place-items-center rounded-full border border-gray-200 bg-white text-secondary shadow-sm transition hover:text-primary"
+      >
+        <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+      </button>
+      <button
+        [routerLink]="['/shop', product().id, product().slug]"
+        type="button"
+        aria-label="Quick view"
+        class="grid size-9 cursor-pointer place-items-center rounded-full border border-gray-200 bg-white text-secondary shadow-sm transition hover:text-primary"
+      >
+        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="mt-4 grid content-end gap-1">
+    <span class="text-sm text-gray-500">{{ product().category.name }}</span>
+    <h3 class="line-clamp-1 text-lg font-medium text-secondary">{{ product().title }}</h3>
+    <div class="flex items-center gap-1 text-yellow-400">
+      @for (star of getStars(product().ratingsAverage); track $index) {
+        <i
+          [class.fa-solid]="star !== 'empty'"
+          [class.fa-regular]="star === 'empty'"
+          [class.fa-star]="star !== 'half'"
+          [class.fa-star-half-stroke]="star === 'half'"
+          aria-hidden="true"
+        ></i>
+      }
+      <span class="ms-1 text-sm text-gray-500">
+        {{ product().ratingsAverage }} ({{ product().ratingsQuantity }})
+      </span>
+    </div>
+    <div class="mt-1 grid grid-cols-[1fr_auto] items-center">
+      @if (product().priceAfterDiscount) {
+        <div>
+          <span class="text-lg font-bold text-primary">{{ product().priceAfterDiscount }} EGP</span
+          ><span class="text-sm text-gray-500 line-through ml-2">{{ product().price }} EGP</span>
+        </div>
+      } @else {
+        <span class="text-lg font-bold text-secondary">{{ product().price }} EGP</span>
+      }
+      <button
+        (click)="addProduct(product()._id)"
+        type="button"
+        aria-label="Add to cart"
+        class="grid size-11 cursor-pointer place-items-center rounded-full bg-primary text-white transition hover:bg-green-700"
+      >
+        <i class="fa-solid fa-plus text-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,323 @@
+<section class="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-start gap-4">
+      <div
+        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600"
+      >
+        <svg
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-gray-900 sm:text-2xl">My Addresses</h2>
+        <p class="mt-1 text-sm text-gray-500">Manage your saved delivery addresses</p>
+      </div>
+    </div>
+    <button
+      type="button"
+      (click)="openAddAddress()"
+      class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 sm:w-auto"
+    >
+      <svg
+        class="h-4 w-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14"></path>
+      </svg>
+      Add Address
+    </button>
+  </div>
+</section>
+@if (messageError() && !isAddAddressOpen()) {
+  <div
+    class="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+    role="alert"
+  >
+    {{ messageError() }}
+  </div>
+}
+@if (addressesLoading()) {
+  <div class="flex min-h-52 items-center justify-center">
+    <div class="flex items-center gap-3 text-sm font-medium text-gray-500">
+      <span
+        class="h-5 w-5 animate-spin rounded-full border-2 border-gray-200 border-t-green-600"
+        aria-hidden="true"
+      ></span>
+      Loading your addresses...
+    </div>
+  </div>
+} @else if (addresses().length > 0) {
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    @for (address of addresses(); track address._id) {
+      <article
+        class="group relative rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-200 hover:border-green-100 hover:shadow-md"
+      >
+        <div class="flex items-start gap-4 pr-10">
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600"
+          >
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold text-gray-900">{{ address.name }}</h3>
+            <p class="mt-1 text-sm leading-6 text-gray-600">{{ address.details }}</p>
+            <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-500">
+              <span class="inline-flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-xs text-green-600" aria-hidden="true"></i>
+                {{ address.city }}
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <i class="fa-solid fa-phone text-xs text-green-600" aria-hidden="true"></i>
+                {{ address.phone }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          (click)="deleteAddress(address)"
+          [disabled]="deletingAddressId() === address._id"
+          [attr.aria-label]="'Delete ' + address.name + ' address'"
+          title="Delete address"
+          class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-400 opacity-100 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-50 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
+        >
+          @if (deletingAddressId() === address._id) {
+            <span
+              class="h-4 w-4 animate-spin rounded-full border-2 border-gray-200 border-t-rose-600"
+              aria-hidden="true"
+            ></span>
+          } @else {
+            <i class="fa-solid fa-trash-can text-sm" aria-hidden="true"></i>
+          }
+        </button>
+      </article>
+    }
+  </div>
+} @else {
+  <div class="flex min-h-[40vh] items-center justify-center px-4 py-10">
+    <div class="w-full rounded-2xl border border-gray-100 bg-white px-6 py-10 text-center sm:px-10">
+      <div
+        class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-green-50 text-green-600"
+      >
+        <svg
+          class="h-9 w-9"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+      </div>
+      <h2 class="mb-2 text-2xl font-bold text-gray-900">No Addresses Yet</h2>
+      <p class="mb-7 text-sm leading-6 text-gray-500">
+        Add your first delivery address to make checkout faster and easier.
+      </p>
+      <button
+        type="button"
+        (click)="openAddAddress()"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 sm:w-auto"
+      >
+        <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i>
+        Add Your First Address
+      </button>
+    </div>
+  </div>
+}
+@if (isAddAddressOpen()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/50 p-4 backdrop-blur-sm"
+    (click)="closeAddAddress()"
+    (keydown.escape)="closeAddAddress()"
+  >
+    <section
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-address-title"
+      class="my-auto w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="flex items-start justify-between border-b border-gray-100 px-6 py-5 sm:px-7">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-green-600"
+          >
+            <i class="fa-solid fa-location-dot text-lg" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 id="add-address-title" class="text-xl font-bold text-gray-900">Add New Address</h2>
+            <p class="mt-1 text-sm text-gray-500">Enter your delivery details below</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          (click)="closeAddAddress()"
+          [disabled]="savingAddress()"
+          aria-label="Close dialog"
+          class="flex h-9 w-9 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <form
+        [formGroup]="addressForm"
+        (ngSubmit)="submitAddress($event)"
+        class="space-y-5 px-6 py-6 sm:px-7"
+      >
+        @if (messageError()) {
+          <p
+            class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+            role="alert"
+          >
+            {{ messageError() }}
+          </p>
+        }
+        <div>
+          <label for="addressName" class="mb-2 block text-sm font-semibold text-gray-700">
+            Name
+          </label>
+          <input
+            id="addressName"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            placeholder="e.g. Home"
+            class="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+            [class.border-rose-300]="
+              addressForm.controls.name.invalid && addressForm.controls.name.touched
+            "
+          />
+          @if (addressForm.controls.name.touched && addressForm.controls.name.invalid) {
+            <p class="mt-1.5 text-xs font-medium text-rose-600">
+              @if (addressForm.controls.name.hasError('required')) {
+                Please enter a name for this address.
+              } @else if (addressForm.controls.name.hasError('minlength')) {
+                Name must be at least 2 characters.
+              }
+            </p>
+          }
+        </div>
+        <div>
+          <label for="addressDetails" class="mb-2 block text-sm font-semibold text-gray-700">
+            Full Address
+          </label>
+          <textarea
+            id="addressDetails"
+            rows="3"
+            formControlName="details"
+            autocomplete="street-address"
+            placeholder="Building, street, apartment, and other details"
+            class="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+            [class.border-rose-300]="
+              addressForm.controls.details.invalid && addressForm.controls.details.touched
+            "
+          ></textarea>
+          @if (addressForm.controls.details.touched && addressForm.controls.details.invalid) {
+            <p class="mt-1.5 text-xs font-medium text-rose-600">
+              @if (addressForm.controls.details.hasError('required')) {
+                Please enter the full address.
+              } @else if (addressForm.controls.details.hasError('minlength')) {
+                Please provide a more complete address.
+              }
+            </p>
+          }
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="addressPhone" class="mb-2 block text-sm font-semibold text-gray-700">
+              Phone Number
+            </label>
+            <input
+              id="addressPhone"
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+              placeholder="01xxxxxxxxx"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              [class.border-rose-300]="
+                addressForm.controls.phone.invalid && addressForm.controls.phone.touched
+              "
+            />
+            @if (addressForm.controls.phone.touched && addressForm.controls.phone.invalid) {
+              <p class="mt-1.5 text-xs font-medium text-rose-600">
+                @if (addressForm.controls.phone.hasError('required')) {
+                  Please enter your phone number.
+                } @else if (addressForm.controls.phone.hasError('pattern')) {
+                  Enter a valid Egyptian phone number.
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label for="addressCity" class="mb-2 block text-sm font-semibold text-gray-700">
+              City
+            </label>
+            <input
+              id="addressCity"
+              type="text"
+              formControlName="city"
+              autocomplete="address-level2"
+              placeholder="Enter your city"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              [class.border-rose-300]="
+                addressForm.controls.city.invalid && addressForm.controls.city.touched
+              "
+            />
+            @if (
+              addressForm.controls.city.touched && addressForm.controls.city.hasError('required')
+            ) {
+              <p class="mt-1.5 text-xs font-medium text-rose-600">Please enter your city.</p>
+            }
+          </div>
+        </div>
+        <footer
+          class="flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:justify-end"
+        >
+          <button
+            type="button"
+            (click)="closeAddAddress()"
+            [disabled]="savingAddress()"
+            class="inline-flex items-center justify-center rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            [disabled]="savingAddress()"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            @if (savingAddress()) {
+              <span
+                class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                aria-hidden="true"
+              ></span>
+              Adding...
+            } @else {
+              <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+              Add Address
+            }
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+}

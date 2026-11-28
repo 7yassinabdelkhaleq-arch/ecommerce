@@ -1,0 +1,10 @@
+<section>
+  <div class="container my-4 px-4">
+    <app-section-title title="Featured " highlight="Products"></app-section-title>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (product of allProducts(); track product.id) {
+        <app-card [product]="product"></app-card>
+      }
+    </div>
+  </div>
+</section>
